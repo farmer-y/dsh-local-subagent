@@ -1,0 +1,64 @@
+# dsh-local-subagent — 本机模型面板（侧边栏「本机模型」）
+# 这里不内置任何模型/提供方路由：模型由面板「已接入的本机模型」保存进 DSH 的 llm-pi-ai 配置。
+# 只保留：
+#   1) local-subagent：包自身作为 Loader 条目（宿主据此发现 package.json 的 dsh.client，加载 client.js）
+#   2) preset-local-lite：可选的极简本地子代理预设（只保留 6 个基础工具，供手动派子代理时用）
+#   3) preset-local-chat：可选的「本地轻聊」预设（无系统提示词 + 零工具 + 自动压缩）
+- insert:
+    - id: local-subagent
+      name: dsh-local-subagent
+    - id: preset-local-lite
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: local-lite
+        order: 20
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: You are a concise local coding subagent. You receive one task from the parent agent and finish it with the tools provided. Reply in the user's language.
+              complete: true
+              includeRuntimeContext: false
+          - id: tool-registry-native
+            name: '@deepseek-ai/dsh-tool-registry-native'
+            config:
+              allow:
+                - pwsh
+                - read
+                - write
+                - edit
+                - glob
+                - grep
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+    # 主对话用的轻量预设「本地轻聊」：无系统提示词 + 零工具 + 只保留自动压缩。
+    # 新建会话的「模式」选择器里可以手动选它；若新会话的默认模型是 local-* 且模式仍是
+    # standard，index.js 的 host 钩子会自动把它切到这个预设。
+    - id: preset-local-chat
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: local-chat
+        name: 本地轻聊
+        description: 给本机小模型用的极简对话模式：不发任何系统提示词、技能列表和工具定义，只保留自动压缩。
+        order: 21
+        plugins:
+          - id: tool-registry-native
+            name: '@deepseek-ai/dsh-tool-registry-native'
+            config:
+              allow: []
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'

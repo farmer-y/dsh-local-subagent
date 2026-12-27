@@ -1,0 +1,74 @@
+{
+  "name": "dsh-local-subagent",
+  "version": "0.6.0",
+  "description": "Local models in DeepSeek Harness: a sidebar panel to scan and add OpenAI-compatible local servers, manage thinking levels, start/stop llama-server for saved GGUF models, plus a prompt whitelist, an inference-progress dock, and lean local-chat / local-lite presets.",
+  "license": "MIT",
+  "author": "dsh-local-subagent contributors",
+  "type": "module",
+  "main": "index.js",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-plugin-market",
+    "local-llm",
+    "llama.cpp",
+    "ollama",
+    "openai-compatible",
+    "subagent"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "start-llama.ps1",
+    "stop-llama.ps1",
+    "启动本地子代理模型.bat",
+    "停止本地子代理模型.bat",
+    "README.md",
+    "LICENSE",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "dsh": {
+    "plugin": {
+      "schemaVersion": 1,
+      "displayName": {
+        "zh-CN": "本机模型",
+        "en": "Local models"
+      },
+      "summary": {
+        "zh-CN": "把本机上的 OpenAI 兼容模型服务接进 DSH：侧边栏「本机模型」面板可扫描、一键接入、设置思考等级，并按需启停 llama-server；自带「本地轻聊」与 local-lite 极简预设。",
+        "en": "Connect OpenAI-compatible models running on this machine to DeepSeek Harness: a Local models sidebar panel for discovery, one-click adding, thinking levels and llama-server start/stop, plus a prompt whitelist, an inference-progress dock, and lean local-chat / local-lite presets. OpenAI-compatible local servers only; Anthropic / Claude is not supported.",
+        "zh": "把本机上的 OpenAI 兼容模型服务接进 DSH：侧边栏「本机模型」面板可扫描、一键接入、设置思考等级、查看推理进度，并按需启停 llama-server；附带插件提示词白名单与「本地轻聊」/ local-lite 极简预设。 仅支持 OpenAI 兼容的本机服务，不支持 Anthropic / Claude。"
+      },
+      "category": "tools"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  }
+}

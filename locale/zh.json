@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "本机模型",
+    "description": "在侧边栏加一个「本机模型」面板，管理这台电脑上运行的模型：扫描常见本地端口，把 OpenAI 兼容服务（llama.cpp、Ollama、vLLM、LM Studio）一键接入 DSH 模型列表，为已接入模型设置思考等级，并按需启动或停止 llama-server。另配「本地轻聊」（零工具）与 local-lite（6 个基础工具的子代理）两套极简预设。请求只发往你自己填写或一键接入的本机地址，插件不上传遥测。 仅支持 OpenAI 兼容接口；不支持 Anthropic / Claude。"
+  }
+}

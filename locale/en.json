@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Local models",
+    "description": "Adds a Local models (本机模型) panel to the sidebar for models running on this computer. Scan common local ports and add OpenAI-compatible servers (llama.cpp, Ollama, vLLM, LM Studio) to the DSH model list with one click, toggle thinking levels, and start or stop llama-server for a saved GGUF model. Includes a zero-tool local-chat preset and a six-tool local-lite subagent preset for smaller local models. Requests go only to the local addresses you choose; the plugin sends no telemetry. OpenAI-compatible only; Anthropic / Claude is not supported."
+  }
+}
