@@ -1,0 +1,7 @@
+url: https://github.com/farmer-y/dsh-local-subagent
+name: farmer-y/dsh-local-subagent
+category: model
+description:
+  en: 'Adds a Local models sidebar panel to DeepSeek Harness for OpenAI-compatible local servers (llama.cpp, Ollama, vLLM and LM Studio): scans and adds models, sets thinking levels, starts or stops llama-server on Windows, and includes zero-tool local-chat and local-lite presets.'
+  zh: '在 DeepSeek Harness 侧边栏加入「本机模型」面板，接入本机 OpenAI 兼容服务（llama.cpp、Ollama、vLLM、LM Studio）：扫描并添加模型、设置思考等级、在 Windows 上启停 llama-server，并自带零工具的「本地轻聊」与 local-lite 预设。'
+icon: https://raw.githubusercontent.com/farmer-y/dsh-local-subagent/main/assets/icon-180.png
