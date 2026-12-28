@@ -2,7 +2,7 @@
 
 把**运行在本机的 OpenAI 兼容模型服务**（llama.cpp、Ollama、vLLM、LM Studio）接进 DeepSeek Harness：侧边栏一个「本机模型」面板，加上两套可选的轻量预设。插件不预置任何模型、API Key、人设或供应商偏好——所有模型由你自己添加。
 
-> 当前版本：v0.6.0（中性通用版）· 仅支持 OpenAI 兼容本机服务，不支持 Anthropic / Claude。
+> 当前版本：v0.7.0（中性通用版，适配 DSH 0.4.0-rc.1）· 仅支持 OpenAI 兼容本机服务，不支持 Anthropic / Claude。
 
 ## 功能
 
@@ -35,7 +35,7 @@
 
 ## 安装
 
-要求 DSH `^0.3.0-rc.4`（见 `engines.dsh`）。
+要求 DSH `^0.4.0-rc.1`（见 `engines.dsh`）。旧版 DSH `^0.3.0-rc.4` 请用 v0.6.0。
 
 **从本地目录**（开发者）：
 

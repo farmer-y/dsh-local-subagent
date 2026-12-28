@@ -21,7 +21,7 @@ const API_ROUTE = '/dsh-local-subagent/api'
 const LLAMA_PORT = 8080
 const MAX_API_BODY = 8192
 
-const V = 'v14'
+const V = 'v15'
 const LOG = path.join(ROOT, 'logs', 'host.log')
 const NEUTRAL_PROMPT = '你是运行在本机上的轻量对话助手。请直接、简洁地回答用户的问题，使用用户所用的语言；不要声称调用过任何工具。'
 const PROMPT_WHITELIST_FILE = path.join(ROOT, 'prompt-whitelist.json')

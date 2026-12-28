@@ -1,6 +1,6 @@
 {
   "name": "dsh-local-subagent",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Local models in DeepSeek Harness: a sidebar panel to scan and add OpenAI-compatible local servers, manage thinking levels, start/stop llama-server for saved GGUF models, plus a prompt whitelist, an inference-progress dock, and lean local-chat / local-lite presets.",
   "license": "MIT",
   "author": "dsh-local-subagent contributors",
@@ -66,7 +66,7 @@
     }
   },
   "engines": {
-    "dsh": "^0.3.0-rc.4"
+    "dsh": "^0.4.0-rc.1"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1"

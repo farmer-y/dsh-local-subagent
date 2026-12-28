@@ -16,15 +16,15 @@
 
 ## 当前版本已做好的事
 
-- `package.json` v0.5.0（中立通用版，去除了个人人设与路径）：`engines.dsh: ^0.3.0-rc.4`（本机运行版），有 `dsh.bundle` + `dsh.client`、keywords 含 `dsh-plugin`、files/exports 带 locale 与 icon。
+- `package.json` v0.7.0（中立通用版，去除了个人人设与路径）：`engines.dsh: ^0.4.0-rc.1`（已适配 DSH 0.4.0-rc.1），有 `dsh.bundle` + `dsh.client`、keywords 含 `dsh-plugin`、files/exports 带 locale 与 icon。
 - `locale/en.json`、`locale/zh.json`：菜单元数据（meta.title / meta.description）。
 - `icon.svg`（源码）与 `assets/icon-180.png`（180×180 位图，提交用的 icon 指向它）。
 - `LICENSE`（MIT）、`.gitignore`。
 - `README.md` 已改成中立通用版（不含个人人设卡 / 奶奶预设 / 本机路径；预设只有 local-chat 与 local-lite）。
-- 插件在 0.3.0-rc.4 上已重新加载成功（logs/host.log 里的 [v13] 行）。
+- 插件在 0.4.0-rc.1 上已重新加载成功（logs/host.log 里的 [v15] 行）。
 
 ## 备注
 
 - npm 发布是可选的：不发 npm 也能上列表。若以后发 npm，package.json 的 repository 字段要指回 GitHub 仓库；新包发布满 24h 才能被 `dsh plugin add` 无版本号直接装到。
 - 不要提交 `logs/`、`assets/make_icon.py` 以外的本机文件；.gitignore 已排除 logs/ 与 node_modules/。
-- `npm pack --dry-run` 可查看实际发布文件（v0.5.0：13 个文件，约 36.8 kB 压缩）。
+- `npm pack --dry-run` 可查看实际发布文件（v0.7.0：13 个文件，约 36.8 kB 压缩）。
